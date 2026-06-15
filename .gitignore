@@ -1,0 +1,72 @@
+# =========================
+# General
+# =========================
+.DS_Store
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+*.local
+
+# =========================
+# Python / Backend
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.eggs/
+*.egg
+build/
+dist/
+.venv/
+venv/
+env/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.tox/
+celerybeat-schedule
+*.sqlite3
+
+# Alembic
+backend/alembic/versions/__pycache__/
+
+# =========================
+# Node / Frontend
+# =========================
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/coverage/
+*.tsbuildinfo
+.eslintcache
+.npm/
+.pnpm-store/
+
+# =========================
+# Docker
+# =========================
+*.pid
+
+# =========================
+# IDE
+# =========================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+
+# =========================
+# OS
+# =========================
+Thumbs.db

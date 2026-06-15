@@ -1,0 +1,64 @@
+x-backend-env: &backend-env
+  ENVIRONMENT: development
+  DEBUG: "true"
+  APP_NAME: BaruaDigital
+  API_V1_PREFIX: /api/v1
+  DATABASE_URL: postgresql+asyncpg://baruadigital:baruadigital@db:5432/baruadigital
+  ALEMBIC_DATABASE_URL: postgresql+psycopg://baruadigital:baruadigital@db:5432/baruadigital
+  JWT_SECRET_KEY: local-development-secret-do-not-use-in-production
+  JWT_ALGORITHM: HS256
+  JWT_ACCESS_TOKEN_EXPIRE_MINUTES: "15"
+  JWT_REFRESH_TOKEN_EXPIRE_DAYS: "7"
+  CORS_ORIGINS: http://localhost:5173
+  PDF_ENGINE: weasyprint
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: baruadigital
+      POSTGRES_PASSWORD: baruadigital
+      POSTGRES_DB: baruadigital
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U baruadigital"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    restart: unless-stopped
+    environment:
+      <<: *backend-env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api/v1
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

@@ -1,0 +1,22 @@
+{
+  "app": {
+    "name": "BaruaDigital",
+    "tagline": "Generate professional documents in minutes"
+  },
+  "nav": {
+    "templates": "Templates",
+    "myDocuments": "My Documents",
+    "login": "Log in",
+    "register": "Sign up"
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "download": "Download PDF",
+    "print": "Print",
+    "edit": "Edit",
+    "delete": "Delete",
+    "duplicate": "Duplicate"
+  }
+}

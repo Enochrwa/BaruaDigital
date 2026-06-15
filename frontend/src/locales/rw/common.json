@@ -1,0 +1,22 @@
+{
+  "app": {
+    "name": "BaruaDigital",
+    "tagline": "Kora inyandiko z'umwuga mu minota mike"
+  },
+  "nav": {
+    "templates": "Imisusire",
+    "myDocuments": "Inyandiko zanjye",
+    "login": "Injira",
+    "register": "Iyandikishe"
+  },
+  "common": {
+    "loading": "Birimo gupakira...",
+    "save": "Bika",
+    "cancel": "Hagarika",
+    "download": "Kuramo PDF",
+    "print": "Sohora",
+    "edit": "Hindura",
+    "delete": "Siba",
+    "duplicate": "Kwigana"
+  }
+}

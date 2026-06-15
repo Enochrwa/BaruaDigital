@@ -1,0 +1,36 @@
+# ============================================================================
+# BaruaDigital backend — production dependencies
+# Python 3.11
+# ============================================================================
+
+# Web framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# Settings & validation
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# Database
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+asyncpg==0.30.0
+
+# Auth & security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.20
+
+# Rate limiting
+slowapi==0.1.9
+
+# PDF generation
+weasyprint==63.1
+reportlab==4.2.5
+jinja2==3.1.5
+
+# CORS / middleware utilities ship with fastapi/starlette
+
+# Utilities
+python-slugify==8.0.4
